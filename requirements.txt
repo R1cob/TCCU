@@ -1,0 +1,16 @@
+# scikit-learn is pinned exactly: unpickling the real model_artifacts files
+# (vectorizer.pkl, tunedlgbm_model_at_17.joblib) against a mismatched
+# sklearn version prints "InconsistentVersionWarning: Trying to unpickle
+# estimator ... from version 1.6.1 when using version X" -- confirmed the
+# training environment used 1.6.1. sklearn's own docs say this "might lead
+# to breaking code or invalid results," so pin it rather than risk
+# silently-wrong predictions.
+streamlit>=1.31
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+scikit-learn==1.6.1
+lightgbm>=4.0
+joblib>=1.3
+nltk>=3.8
+textblob>=0.17
