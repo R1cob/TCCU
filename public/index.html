@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Trelawny Cooperative Credit Union</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="brand-name">Trelawny Cooperative<br>Credit Union</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/" data-nav="dashboard" class="active">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a href="/cases.html" data-nav="cases">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          Cases
+        </a>
+        <a href="/intake.html" data-nav="intake">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          Client Intake
+        </a>
+        <a href="/metrics.html" data-nav="metrics">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12.5" y="8" width="3" height="10"/><rect x="18" y="5" width="3" height="13"/></svg>
+          Model Metrics
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar"></header>
+
+      <main class="content">
+        <div class="page-header-row">
+          <div>
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Overview of active cases in the system.</p>
+          </div>
+          <a class="btn btn-outline" href="/intake.html">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Create Case
+          </a>
+        </div>
+
+        <section class="stats-grid" id="stats"></section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Case Directory</h2>
+              <p>Manage and review submitted cases</p>
+            </div>
+            <div class="toolbar">
+              <input type="search" id="search" placeholder="Search clients..." aria-label="Search clients">
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="pending_review">Pending Review</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body table-wrap" id="casesTable">
+            <p>Loading cases...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/case_table.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
