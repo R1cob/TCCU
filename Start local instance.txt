@@ -1,0 +1,21 @@
+Streamlit-only build -- there is no separate Flask/API process to start.
+Everything (UI + database + prediction pipeline) runs inside the one
+Streamlit process.
+
+  cd "C:\Users\ricky\Projects\case-manager-simple - Copy"
+  $env:PIPELINE_MODEL_DIR = "C:\Users\ricky\Projects\case-manager-simple - Copy\model_artifacts"
+  streamlit run streamlit_app.py
+
+http://localhost:8501
+
+(PIPELINE_MODEL_DIR is optional -- it defaults to the model_artifacts/
+folder next to streamlit_app.py. Only set it if you keep the model files
+somewhere else.)
+
+If model_artifacts/ is missing or incomplete, the app still runs fine --
+new cases are just recorded with blank predictions instead of crashing,
+same fallback behavior as the old Flask app had.
+
+The old Flask API + HTML/JS frontend (app.py, public/) has been moved to
+legacy_flask_html/ for reference. It is not used by streamlit_app.py and
+does not need to be running.
